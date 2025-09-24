@@ -1,0 +1,17 @@
+@import "./normalize.min.css";
+
+@import "./styles.css";
+
+@import "./global.css";
+
+@import "./header.css";
+
+@import "./hero.css";
+
+@import "./features.css";
+
+@import "./price.css";
+
+@import "./footer.css";
+
+@import "./animations.css";

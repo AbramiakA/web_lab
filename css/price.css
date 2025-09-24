@@ -1,0 +1,95 @@
+.pricing {
+    margin-top: 120px;
+    margin-bottom: 215px;
+    text-align: left;
+}
+
+
+.pricing_cards {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.pricing_card {
+    max-width: 350px;
+}
+
+.price {
+    font-weight: 500;
+    font-size: 36px;
+    line-height: 48px;
+    color: #37447E;
+}
+
+.card_title {
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 32px;
+    color: #091133;
+}
+
+.card_text {
+    font-size: 14px;
+    line-height: 24px;
+    color: #5D6970;
+}
+
+.card_btn {
+    margin-top: 30px;
+    background: #111B47;
+    color: white;
+    cursor: pointer;
+    width: 189px;
+    height: 26px;
+    border-radius: 2px;
+    font-weight: 500;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media screen and (max-width: 768px) {
+    .pricing {
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+
+    .pricing_cards {
+        
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .pricing_card {
+        display: flex;
+    flex-direction: column;
+    align-items: center;
+    }
+
+    .price {
+        font-size: 25px;
+        text-align: center;
+    }
+
+    .card_title {
+        font-size: 19px;
+    }
+
+    .card_btn {
+        width: 100%;
+        border-radius: 2px;
+        max-width: 250px;
+        height: 45px;
+        font-size: 16px;
+        margin-left: auto;
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .price {
+    animation: textGrowRed 1s linear infinite alternate;
+    }
+}
