@@ -1,0 +1,135 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+
+}
+
+.header__menu {
+    display: none;
+    width: 32px;
+    cursor: pointer;
+}
+
+.header__menu>img {
+    max-width: 100%;
+}
+
+.header__icon_menu {
+    width: 40px;
+}
+
+.header_nav ul {
+    display: flex;
+}
+
+.header_link {
+    color: #505F98;
+    margin-right: 60px;
+}
+
+.header_title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #37447E;
+}
+
+.header_learn-more {
+    font-size: 12px;
+    font-weight: 500;
+    color: #fff;
+    background: #111B47;
+    border-radius: 2px;
+    width: 104px;
+}
+
+.header_buy-now {
+    font-size: 12px;
+    font-weight: 500;
+    color: #111B47;
+    background: #FFD166;
+    border-radius: 2px;
+    width: 104px;
+}
+
+.header_buttons {
+    display: flex;
+    gap: 26px;
+}
+
+.header_nav-buttons {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+@media screen and (max-width: 768px) {
+    .header {
+
+        left: 0;
+        right: 0;
+        top: 0;
+        padding-top: 10px;
+        background-color: white;
+        z-index: 10;
+    }
+
+    .header__menu {
+        display: block;
+    }
+
+    .header_title {
+        font-size: 22px;
+    animation: jumpRotate 5s ease-in-out infinite;
+    }
+    
+    .header_learn-more {
+        width: 80px;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    .header_buy-now {
+        display: none;
+    }
+
+
+    .header_nav {
+        background: linear-gradient(135deg, #e7ecff, #a8c0ff);
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transform: scale(0);
+        transform-origin: top left;
+        opacity: 0;
+        overflow: hidden;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .header_nav.open {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+
+
+    .header_nav ul {
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .header_nav .header_link {
+        margin-right: 0;
+        padding-top: 10vh;
+        flex: 1;
+    }
+
+    .header_nav a {
+        font-weight: 500;
+        display: block;
+        font-size: 32px;
+    }
+}

@@ -1,0 +1,121 @@
+.hero_all {
+ margin: 0 auto;
+    max-width: 1150px;
+}
+
+.container_hero{
+    display: flex;
+    justify-content: space-between;
+}
+
+.hero_text {
+ width: 540px;
+    padding-bottom: 40px;
+    padding-top: 50px;
+}
+
+.hero_image{
+     width: 590px;
+    height: 570px;
+    overflow: hidden;
+    position: relative;
+    }
+
+.hero_image img {
+    width: auto;
+    height: 570px;
+    min-width: 590px;
+    object-fit: cover;
+    object-position: left;
+}
+
+
+.title_top {
+    font-weight: 500;
+    font-size: 36px;
+    color: #091133;
+}
+
+.p_top {
+    font-size: 16px;
+    line-height: 26px;
+}
+
+.buttom {
+    display: flex;
+    gap: 30px;
+    padding-top: 45px;
+    cursor: pointer;
+}
+
+.buttom_left,
+.buttom_right {
+    flex: 1;
+}
+
+.title_buttom {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 26px;
+    color: #091133;
+}
+
+.p_buttom {
+    font-size: 12px;
+    line-height: 18px;
+    color: #5D6970;
+}
+
+@media screen and (max-width: 768px) {
+    .hero_all {
+        background: none;
+        margin-bottom: 15px;
+
+    }
+
+    .hero_text {
+        width: 100%;
+        text-align: center;
+        padding-bottom: 20px;
+    }
+
+    .title_top {
+        font-size: 25px;
+    }
+
+    .p_top {
+        font-size: 15px;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .hero_image img {
+        object-fit: none;
+        height: auto;
+        width: 100%;
+    }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1150px) {
+    .hero_image {
+        width: 590px;     
+        flex-shrink: 0;    /* не дозволяє зменшуватися */
+        overflow: hidden;
+        flex-shrink: 0;
+        position: relative; 
+    }
+
+    .hero_image img {
+        width: auto;
+        min-width: 590px;  
+        height: 570px;
+        object-fit: cover;
+        object-position: left; 
+}
+.container_hero {
+        display: flex;
+        justify-content: flex-start;
+        max-width: 100%;   /* не дозволяє контейнеру перевищувати екран */
+        overflow: hidden;  /* обрізає частину картинки, що виступає */
+    }
+}
