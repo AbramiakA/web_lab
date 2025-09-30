@@ -1,0 +1,16 @@
+a {
+    text-decoration: none;
+}
+
+body {
+  font-family: 'Raleway', sans-serif;
+}
+
+header {
+      font-family: 'Raleway', sans-serif;
+}
+
+main {
+  display: flex;
+  gap: 20px;
+}

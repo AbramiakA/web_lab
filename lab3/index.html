@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav class="header__nav">
+                <a href="">Home</a>
+                <a href="">All Gemstones</a>
+                <a href="">Add Gemstone</a>
+            </nav>
+            <div class="header__input_buttons">
+                <input class="header__input" type="text" placeholder="Type something...">
+                <div class="buttons">
+                    <button class="button__search">Search</button>
+                    <button class="button__clear">Clear</button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <aside class="sidebar">
+            <h3>Manage gemstones</h3>
+            <div class="sort">
+                <label for="sortBy" class="sorl_label">Sort gemstones by:</label>
+                <select id="sortBy" name="sortBy">
+                    <option value="none">None</option>
+                    <option value="price_low-high">Price(low->high)</option>
+                    <option value="price_high-low">Price(high->low)</option>
+                    <option value="carats_low-high">Carats(low->high)</option>
+                    <option value="carats_high-low">Carats(high->low)</option>
+                </select>
+            </div>
+            <div class="gem-counter">
+                <p>Count total gems:</p>
+                <button class="btn-gems">Count</button>
+            </div>
+            <p class="gems">Total gems: <strong></strong></p>
+        </aside>
+        <section class="cards">
+            <!-- <div class="card">
+                <img src="gems/diamond (1).jpeg" alt="Diamond">
+                <h4>Diamond</h4>
+                <p>Carats: 5</p>
+                <p>Price: $10,000</p>
+                <p>Last updated 3 mins ago</p>
+                <div class="card__buttons">
+                    <button class="edit">Edit</button>
+                    <button class="remove">Remove</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="gems/ruby.jpg" alt="Ruby">
+                <h4>Ruby</h4>
+                <p>Carats: 3</p>
+                <p>Price: $5000</p>
+                <p>Last updated 5 mins ago</p>
+                <div class="card__buttons">
+                    <button class="edit">Edit</button>
+                    <button class="remove">Remove</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="gems/sapfir.jpeg" alt="Sapphire">
+                <h4>Sapphire</h4>
+                <p>Carats: 4</p>
+                <p>Price: $7000</p>
+                <p>Last updated 8 mins ago</p>
+                <div class="card__buttons">
+                    <button class="edit">Edit</button>
+                    <button class="remove">Remove</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="gems/smaraht.jpg"  alt="Emerald">
+                <h4>Emerald</h4>
+                <p>Carats: 6</p>
+                <p>Price: $8000</p>
+                <p>Last updated 12 mins ago</p>
+                <div class="card__buttons">
+                    <button class="edit">Edit</button>
+                    <button class="remove">Remove</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="gems/topaz.jpg"  alt="Topaz">
+                <h4>Topaz</h4>
+                <p>Carats: 2</p>
+                <p>Price: $2000</p>
+                <p>Last updated 20 mins ago</p>
+                <div class="card__buttons">
+                    <button class="edit">Edit</button>
+                    <button class="remove">Remove</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="gems/ametyst.jpg"  alt="Amethyst">
+                <h4>Amethyst</h4>
+                <p>Carats: 3.5</p>
+                <p>Price: $3000</p>
+                <p>Last updated 25 mins ago</p>
+                <div class="card__buttons">
+                    <button class="edit">Edit</button>
+                    <button class="remove">Remove</button>
+                </div>
+            </div> -->
+        </section>
+    </main>
+    <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
