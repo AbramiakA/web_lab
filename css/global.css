@@ -1,0 +1,103 @@
+a {
+    text-decoration: none;
+}
+
+body {
+    font-family: 'Raleway', sans-serif;
+}
+
+header {
+    font-family: 'Raleway', sans-serif;
+}
+
+main {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+#homeSection {
+    display: flex;
+    gap: 20px;
+}
+
+
+#createSection,
+#editSection {
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #f4f4f4;
+    gap: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 500px;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.1);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 600;
+}
+
+form input {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+}
+
+#saveEdit,
+#cancelEdit,
+#createForm button[type="submit"],
+#cancelCreate {
+    border-radius: 5px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    border: 2px solid transparent;
+    background-color: transparent;
+    transition: 0.2s;
+}
+
+#saveEdit,
+#createForm button[type="submit"] {
+    border-color: blue;
+    color: blue;
+}
+
+#saveEdit:hover,
+#createForm button[type="submit"]:hover {
+    background-color: blue;
+    color: white;
+}
+
+#cancelEdit,
+#cancelCreate {
+    border-color: red;
+    color: red;
+}
+
+#cancelEdit:hover,
+#cancelCreate:hover {
+    background-color: red;
+    color: white;
+}

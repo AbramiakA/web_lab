@@ -28,5 +28,11 @@
     border: 1px solid #000; 
     background-color: transparent;
     cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-gems:hover{
+  background-color: #4a4a4a;
+  color: white;
 }
 

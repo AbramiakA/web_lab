@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="./css/styles.css">
 </head>
 
@@ -13,9 +15,10 @@
     <header>
         <div class="container">
             <nav class="header__nav">
-                <a href="">Home</a>
-                <a href="">All Gemstones</a>
-                <a href="">Add Gemstone</a>
+                <a href="#" id="showHome">Home</a>
+                <a href="#" id="showAll">All Gemstones</a>
+                <a href="#" id="showCreate">Add Gemstone</a>
+
             </nav>
             <div class="header__input_buttons">
                 <input class="header__input" type="text" placeholder="Type something...">
@@ -27,26 +30,27 @@
         </div>
     </header>
     <main>
-        <aside class="sidebar">
-            <h3>Manage gemstones</h3>
-            <div class="sort">
-                <label for="sortBy" class="sorl_label">Sort gemstones by:</label>
-                <select id="sortBy" name="sortBy">
-                    <option value="none">None</option>
-                    <option value="price_low-high">Price(low->high)</option>
-                    <option value="price_high-low">Price(high->low)</option>
-                    <option value="carats_low-high">Carats(low->high)</option>
-                    <option value="carats_high-low">Carats(high->low)</option>
-                </select>
-            </div>
-            <div class="gem-counter">
-                <p>Count total gems:</p>
-                <button class="btn-gems">Count</button>
-            </div>
-            <p class="gems">Total gems: <strong></strong></p>
-        </aside>
-        <section class="cards">
-            <!-- <div class="card">
+        <section id="homeSection">
+            <aside class="sidebar">
+                <h3>Manage gemstones</h3>
+                <div class="sort">
+                    <label for="sortBy" class="sorl_label">Sort gemstones by:</label>
+                    <select id="sortBy" name="sortBy">
+                        <option value="none">None</option>
+                        <option value="price_low-high">Price(low->high)</option>
+                        <option value="price_high-low">Price(high->low)</option>
+                        <option value="carats_low-high">Carats(low->high)</option>
+                        <option value="carats_high-low">Carats(high->low)</option>
+                    </select>
+                </div>
+                <div class="gem-counter">
+                    <p>Count total gems:</p>
+                    <button class="btn-gems">Count</button>
+                </div>
+                <p class="gems">Total gems: <strong></strong></p>
+            </aside>
+            <section class="cards">
+                <!-- <div class="card">
                 <img src="gems/diamond (1).jpeg" alt="Diamond">
                 <h4>Diamond</h4>
                 <p>Carats: 5</p>
@@ -117,6 +121,50 @@
                     <button class="remove">Remove</button>
                 </div>
             </div> -->
+            </section>
+        </section>
+        <section id="createSection">
+            <h2>Add New Gemstone</h2>
+            <form id="createForm">
+                <label>Name:</label>
+                <input type="text" id="createName" required minlength="2" maxlength="20">
+
+                <label>Carats:</label>
+                <input type="number" id="createCarats" min="0.1" step="0.1" required>
+
+                <label>Price:</label>
+                <input type="number" id="createPrice" min="1" required>
+
+                <label>Image URL:</label>
+                <input type="text" id="createImg" required>
+
+                <div class="form-buttons">
+                    <button type="submit">Add Gemstone</button>
+                    <button type="button" id="cancelCreate">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="editSection">
+            <h2>Edit Gemstone</h2>
+            <form id="editForm">
+                <label>Name:</label>
+                <input type="text" id="editName" required>
+
+                <label>Carats:</label>
+                <input type="number" id="editCarats" required>
+
+                <label>Price:</label>
+                <input type="number" id="editPrice" required>
+
+                <label>Image URL:</label>
+                <input type="text" id="editImg" required>
+
+                <div class="form-buttons">
+                    <button type="button" id="saveEdit">Save Changes</button>
+                    <button type="button" id="cancelEdit">Cancel</button>
+                </div>
+            </form>
         </section>
     </main>
     <script type="module" src="./js/main.js"></script>
