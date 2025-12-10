@@ -1,0 +1,92 @@
+header {
+    border: 2px solid rgb(166, 166, 166);
+    border-radius: 5px;
+    padding: 10px 0;
+}
+
+.container {
+    margin: 20px 0;
+    padding: 0 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    font-size: 20px;
+}
+
+.header__nav {
+    margin-left: 2%;
+    display: flex;
+    gap: 50px;
+}
+
+.header__nav a {
+    padding: 10px 20px;
+    color: #000;
+    text-decoration: none;
+}
+
+.header__nav a:hover{
+    background-color: #eaeaea;
+    border-radius: 5px;
+}
+
+.header__input_buttons {
+    display: flex;
+    gap: 20px;
+    align-items: center; 
+    height: 50px;
+}
+
+.header__input {
+    width: 300px;
+    height: 100%; 
+    border-radius: 5px;
+    padding: 0 10px;
+    box-sizing: border-box; 
+    font-size: 16px;
+
+}
+
+.header__input::placeholder {
+    color: #000000; 
+    opacity: 1;  
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    height: 100%; 
+}
+
+.button__search, .button__clear {
+    border-radius: 5px;
+    height: 100%;
+    padding: 0 10px;
+    cursor: pointer;
+    font-size: 16px;
+    background-color: transparent;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+.button__search {
+    color: blue;
+    border: 1px solid blue;
+    width: 140px;
+}
+
+.button__clear {
+    color: red;
+    border: 1px solid red;
+    width: 110px;
+}
+
+.button__clear:hover{
+    background-color: red;
+    color: white;
+}
+
+.button__search:hover{ 
+    background-color: blue;
+    color: white;
+}

@@ -1,0 +1,38 @@
+.sidebar {
+  width: 250px;
+  border-right: 2px solid #ccc;
+  padding: 20px;
+    font-size: 20px;          
+
+}
+
+.sort {
+  display: flex;     
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sort select {
+  font-size: 16px;     
+  padding: 8px 12px;   
+  border-radius: 5px; 
+  border: 1px solid #000000; 
+  min-width: 180px;     
+}
+
+.btn-gems {
+    height: 35px; 
+    padding: 0 10px; 
+    font-size: 16px; 
+    border-radius: 5px;
+    border: 1px solid #000; 
+    background-color: transparent;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-gems:hover{
+  background-color: #4a4a4a;
+  color: white;
+}
+

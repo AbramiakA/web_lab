@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Diamond",
+    "carats": 10,
+    "price": 10000,
+    "img": "gems/diamond.jpeg"
+  },
+  {
+    "id": 2,
+    "name": "Ruby",
+    "carats": 3,
+    "price": 5000,
+    "img": "gems/ruby.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Sapphire",
+    "carats": 4,
+    "price": 7000,
+    "img": "gems/sapfir.jpeg"
+  },
+  {
+    "id": 4,
+    "name": "Emerald",
+    "carats": 6,
+    "price": 8000,
+    "img": "gems/smaraht.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Topaz",
+    "carats": 2,
+    "price": 2000,
+    "img": "gems/topaz.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Amethyst",
+    "carats": 3.5,
+    "price": 3000,
+    "img": "gems/ametyst.jpg"
+  },
+  {
+    "id": 7,
+    "name": "stone",
+    "carats": 0.1,
+    "price": 5,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Two-parts_stone_nikogda_takih_ne_videl_vot.JPG/1280px-Two-parts_stone_nikogda_takih_ne_videl_vot.JPG"
+  },
+  {
+    "id": 8,
+    "name": "22",
+    "carats": 0.1,
+    "price": 10,
+    "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Two-parts_stone_nikogda_takih_ne_videl_vot.JPG/1280px-Two-parts_stone_nikogda_takih_ne_videl_vot.JPG"
+  }
+]
