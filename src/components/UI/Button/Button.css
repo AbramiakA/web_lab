@@ -1,0 +1,12 @@
+.button-main {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background-color: #555;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}

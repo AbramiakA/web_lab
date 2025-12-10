@@ -1,5 +1,7 @@
 import React from 'react';
 import './FeaturedGems.css';
+import Button from '../UI/Button/Button';
+import Card from '../Card/Card';
 
 import diamondImg from '../../img/diamond.jpeg';
 import rubyImg from '../../img/ruby.jpg';
@@ -43,16 +45,10 @@ const FeaturedGems = () => {
             <h2>Featured Products</h2>
             <div className="cards-container">
                 {featuredGems.map((gem) => (
-                    <div className="card" key={gem.id}>
-                        <img src={gem.img} alt={gem.name} />
-
-
-                        <p>Carats: {gem.carats}</p>
-                        <p>Price: ${gem.price}</p>
-                    </div>
+                    <Card key={gem.id} gem={gem} />
                 ))}
             </div>
-            <button className="view-more-button">View more</button>
+            <Button>View more</Button>
         </section>
     );
 };
