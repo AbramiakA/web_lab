@@ -3,6 +3,7 @@ import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import HomePage from './pages/HomePage';
 import CatalogPage from './pages/CatalogPage';
+import ItemPage from './pages/ItemPage';
 import './App.css';
 
 import { Routes, Route } from 'react-router-dom';
@@ -15,8 +16,9 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/catalog" element={<CatalogPage />} />
+          <Route path="/catalog/:id" element={<ItemPage />} />
         </Routes>
-      </main>
+      </main> 
       <Footer />
     </div>
   );

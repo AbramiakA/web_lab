@@ -1,82 +1,76 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Card from '../components/Card/Card';
 import './CatalogPage.css';
+import { allGems } from '../data/gemsData';
 
-import diamondImg from '../img/diamond.jpeg';
-import rubyImg from '../img/ruby.jpg';
-import sapphireImg from '../img/sapfir.jpeg';
-import emeraldImg from '../img/smaraht.jpg';
-import ametystImg from '../img/ametyst.jpg';
-import topazImg from '../img/topaz.jpg';
-
-
-
-const catalogGems = [
-    {
-        id: 1,
-        name: 'Diamond',
-        price: 10000,
-        carats: 10,
-        img: diamondImg,
-    },
-    {
-        id: 2,
-        name: 'Ruby',
-        price: 5000,
-        carats: 3,
-        img: rubyImg,
-    },
-    {
-        id: 3,
-        name: 'Sapphire',
-        price: 7000,
-        carats: 4,
-        img: sapphireImg,
-    },
-    {
-        id: 4,
-        name: 'Emerald',
-        price: 8000,
-        carats: 6,
-        img: emeraldImg,
-    },
-    {
-        id: 5,
-        name: 'Amethyst',
-        price: 4000,
-        carats: 2,
-        img: ametystImg,
-    },
-    {
-        id: 6,
-        name: 'Topaz',
-        price: 3000,
-        carats: 1,
-        img: topazImg,
-    },
-    {
-        id: 7,
-        name: 'Star Sapphire',
-        price: 12000,
-        carats: 8,
-        img: sapphireImg,
-    },
-    {
-        id: 8,
-        name: 'Dark Emerald',
-        price: 9000,
-        carats: 7,
-        img: emeraldImg,
-    },
+const priceFilters = [
+    { label: 'All', value: 'all' },
+    { label: 'Under $5000', value: 'under_5000' },
+    { label: '$5000 - $9000', value: 'between_5000_9000' },
+    { label: 'Over $9000', value: 'over_9000' },
 ];
 
 const CatalogPage = () => {
+    const [searchTerm, setSearchTerm] = useState('');
+    const [priceFilter, setPriceFilter] = useState('all');
+
+    const searchChangeHandler = (event) => {
+        setSearchTerm(event.target.value);
+    };
+
+    const handleFilterChange = (filterValue) => {
+        setPriceFilter(filterValue);
+    };
+
+    const displayedGems = allGems
+        .filter((gem) => {
+            return gem.name.toLowerCase().includes(searchTerm.toLowerCase());
+        })
+        .filter((gem) => {
+            if (priceFilter === 'all') {
+                return true;
+            }
+            if (priceFilter === 'under_5000') {
+                return gem.price < 5000;
+            }
+            if (priceFilter === 'between_5000_9000') {
+                return gem.price >= 5000 && gem.price <= 9000;
+            }
+            if (priceFilter === 'over_9000') {
+                return gem.price > 9000;
+            }
+            return true;
+        });
+
     return (
         <div className="catalog-page">
             <h1>Catalog</h1>
 
+            <div className="filter-container">
+                <input
+                    type="text"
+                    className="search-input"
+                    placeholder="Search by name..."
+                    value={searchTerm}
+                    onChange={searchChangeHandler}
+                />
+            </div>
+
+            <div className="category-filter">
+                {priceFilters.map((filter) => (
+                    <button
+                        key={filter.value}
+                        className={`category-button ${priceFilter === filter.value ? 'active' : ''
+                            }`}
+                        onClick={() => handleFilterChange(filter.value)}
+                    >
+                        {filter.label}
+                    </button>
+                ))}
+            </div>
+
             <div className="catalog-container">
-                {catalogGems.map((gem) => (
+                {displayedGems.map((gem) => (
                     <Card key={gem.id} gem={gem} />
                 ))}
             </div>

@@ -1,3 +1,8 @@
+.card-link {
+    text-decoration: none;
+    color: inherit;
+}
+
 .card {
     border: 1px solid #ccc;
     border-radius: 8px;
@@ -5,6 +10,12 @@
     width: 235px;
     background-color: #fff;
     text-align: center;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .card-image {
