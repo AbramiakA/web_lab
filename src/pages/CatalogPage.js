@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Card from '../components/Card/Card';
+import Spinner from '../components/Spinner/Spinner';
 import './CatalogPage.css';
-import { allGems } from '../data/gemsData';
+import { fetchGems } from '../api/api';
 
 const priceFilters = [
     { label: 'All', value: 'all' },
@@ -11,8 +12,43 @@ const priceFilters = [
 ];
 
 const CatalogPage = () => {
+    const [gems, setGems] = useState([]);
+    const [isLoading, setIsLoading] = useState(true);
     const [searchTerm, setSearchTerm] = useState('');
     const [priceFilter, setPriceFilter] = useState('all');
+
+    useEffect(() => {
+        const loadData = async () => {
+            setIsLoading(true);
+
+            const params = {};
+
+            if (searchTerm) {
+                params.q = searchTerm;
+            }
+
+            if (priceFilter === 'under_5000') {
+                params.price_lte = 5000;
+            } else if (priceFilter === 'between_5000_9000') {
+                params.price_gte = 5000;
+                params.price_lte = 9000;
+            } else if (priceFilter === 'over_9000') {
+                params.price_gte = 9000;
+            }
+
+            try {
+                const data = await fetchGems(params);
+                setGems(data);
+            } catch (error) {
+                console.error("Error fetching data:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        loadData();
+
+    }, [searchTerm, priceFilter]);
 
     const searchChangeHandler = (event) => {
         setSearchTerm(event.target.value);
@@ -21,26 +57,6 @@ const CatalogPage = () => {
     const handleFilterChange = (filterValue) => {
         setPriceFilter(filterValue);
     };
-
-    const displayedGems = allGems
-        .filter((gem) => {
-            return gem.name.toLowerCase().includes(searchTerm.toLowerCase());
-        })
-        .filter((gem) => {
-            if (priceFilter === 'all') {
-                return true;
-            }
-            if (priceFilter === 'under_5000') {
-                return gem.price < 5000;
-            }
-            if (priceFilter === 'between_5000_9000') {
-                return gem.price >= 5000 && gem.price <= 9000;
-            }
-            if (priceFilter === 'over_9000') {
-                return gem.price > 9000;
-            }
-            return true;
-        });
 
     return (
         <div className="catalog-page">
@@ -69,11 +85,17 @@ const CatalogPage = () => {
                 ))}
             </div>
 
-            <div className="catalog-container">
-                {displayedGems.map((gem) => (
-                    <Card key={gem.id} gem={gem} />
-                ))}
-            </div>
+            {isLoading ? (
+                <Spinner />
+            ) : (
+                <div className="catalog-container">
+                    {gems.length > 0 ? (
+                        gems.map((gem) => <Card key={gem.id} gem={gem} />)
+                    ) : (
+                        <p>No gems found matching your criteria.</p>
+                    )}
+                </div>
+            )}
         </div>
     );
 };

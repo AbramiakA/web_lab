@@ -1,33 +1,56 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './FeaturedGems.css';
 import Button from '../UI/Button/Button';
 import Card from '../Card/Card';
-
-import { allGems } from '../../data/gemsData';
+import Spinner from '../Spinner/Spinner';
+import { fetchGems } from '../../api/api'; // Беремо функцію для всіх товарів
 
 const FeaturedGems = () => {
-    const [isExpanded, setIsExpanded] = useState(false);
+  const [gems, setGems] = useState([]); // Всі товари з сервера
+  const [isLoading, setIsLoading] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
 
-    const showMoreHandler = () => {
-        setIsExpanded((prevIsExpanded) => !prevIsExpanded);
+  useEffect(() => {
+    const loadData = async () => {
+      setIsLoading(true);
+      try {
+        // Завантажуємо всі товари, щоб потім їх різати/показувати
+        const data = await fetchGems(); 
+        setGems(data);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setIsLoading(false);
+      }
     };
+    loadData();
+  }, []);
 
-    const gemsToShow = isExpanded ? allGems : allGems.slice(0, 4);
+  const showMoreHandler = () => {
+    setIsExpanded((prev) => !prev);
+  };
 
-    return (
-        <section className="featured-gems">
-            <h2>Featured Products</h2>
-            <div className="cards-container">
-                {gemsToShow.map((gem) => (
-                    <Card key={gem.id} gem={gem} />
-                ))}
-            </div>
+  // Логіка відображення (як у 8-й лабі, але з даними з API)
+  const gemsToShow = isExpanded ? gems : gems.slice(0, 4);
 
-            <Button onClick={showMoreHandler}>
-                {isExpanded ? 'Show less' : 'View more'}
-            </Button>
-        </section>
-    );
+  if (isLoading) {
+    return <Spinner />;
+  }
+
+  return (
+    <section className="featured-gems">
+      <h2>Featured Products</h2>
+      <div className="cards-container">
+        {gemsToShow.map((gem) => (
+          <Card key={gem.id} gem={gem} />
+        ))}
+      </div>
+
+      <Button onClick={showMoreHandler}>
+        {isExpanded ? 'Show less' : 'View more'}
+      </Button>
+    </section>
+  );
 };
 
 export default FeaturedGems;
